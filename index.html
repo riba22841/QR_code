@@ -416,7 +416,6 @@
                 <div class="button-group">
                     <button id="startScannerBtn" class="btn-success">▶ Запустить камеру</button>
                     <button id="stopScannerBtn" class="btn-danger">⏹ Остановить</button>
-                    <button id="demoTestBtn" class="btn-secondary">🧪 Демо-тест</button>
                 </div>
                 
                 <div id="scanResult" class="result-box result-waiting">
@@ -813,28 +812,6 @@
             updateHistoryDisplay();
         }
         
-        // ============= ДЕМО-ТЕСТ =============
-        async function demoTest() {
-            await stopScanner();
-            
-            const testData = "Тестовый документ №001";
-            const signature = await createSignature(testData, currentSecretKey);
-            const validCode = `${testData}|${signature}`;
-            const fakeCode = `${testData}|fake1234`;
-            
-            const choice = confirm("🧪 Демо-тест:\n• OK - проверить ПОДЛИННЫЙ код\n• Отмена - проверить ПОДДЕЛКУ");
-            
-            if (choice) {
-                const result = await verifyQR(validCode, currentSecretKey);
-                showScanResult(result.valid, result.message + " (демо)", result.data);
-                addToHistory(validCode, result.valid, result.message, result.data);
-            } else {
-                const result = await verifyQR(fakeCode, currentSecretKey);
-                showScanResult(result.valid, result.message + " (демо)", result.data);
-                addToHistory(fakeCode, result.valid, result.message, result.data);
-            }
-        }
-        
         // ============= ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ =============
         function downloadQR() {
             const qrImage = document.getElementById('qrImage');
@@ -877,7 +854,6 @@
         document.getElementById('downloadBtn').addEventListener('click', downloadQR);
         document.getElementById('startScannerBtn').addEventListener('click', startScanner);
         document.getElementById('stopScannerBtn').addEventListener('click', stopScanner);
-        document.getElementById('demoTestBtn').addEventListener('click', demoTest);
         document.getElementById('clearHistoryBtn').addEventListener('click', clearHistory);
         document.getElementById('setKeyBtn').addEventListener('click', () => {
             const newKey = document.getElementById('newKeyInput').value;
