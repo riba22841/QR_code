@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#2196F3">
-    <title>Защищённый QR-сканер</title>
+    <title>Защищённые QR-коды | Генератор + Сканер</title>
     <style>
         * {
             margin: 0;
@@ -21,15 +21,15 @@
         }
         
         .container {
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
         }
         
         h1 {
             text-align: center;
             color: white;
-            font-size: 24px;
-            margin-bottom: 20px;
+            font-size: 26px;
+            margin-bottom: 8px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
         }
         
@@ -40,11 +40,199 @@
             margin-bottom: 20px;
         }
         
-        .scanner-box {
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .tab-btn.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .card {
             background: white;
             border-radius: 20px;
             padding: 20px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-secondary {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-success {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .qr-preview {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 15px;
+        }
+        
+        .qr-preview img {
+            max-width: 200px;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            padding: 10px;
+            background: white;
+        }
+        
+        .signature-info {
+            background: #e3f2fd;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-family: monospace;
+            word-break: break-all;
+            margin-top: 10px;
+        }
+        
+        .key-status {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .key-status span {
+            font-family: monospace;
+            font-size: 13px;
+            color: #2e7d32;
+        }
+        
+        .key-input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .key-input-group input {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .key-input-group button {
+            width: auto;
+            padding: 12px 20px;
+            white-space: nowrap;
+        }
+        
+        .warning-note {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-top: 10px;
         }
         
         #reader {
@@ -59,38 +247,12 @@
             margin-top: 15px;
         }
         
-        button {
+        .button-group button {
             flex: 1;
-            padding: 12px;
-            font-size: 16px;
-            font-weight: bold;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        
-        button:active {
-            transform: scale(0.98);
-        }
-        
-        .btn-start {
-            background: #4CAF50;
-            color: white;
-        }
-        
-        .btn-stop {
-            background: #f44336;
-            color: white;
-        }
-        
-        .btn-test {
-            background: #2196F3;
-            color: white;
         }
         
         .result-box {
-            margin-top: 20px;
+            margin-top: 15px;
             padding: 15px;
             border-radius: 10px;
             text-align: center;
@@ -101,13 +263,11 @@
         .result-valid {
             background: #4CAF50;
             color: white;
-            box-shadow: 0 4px 15px rgba(76,175,80,0.3);
         }
         
         .result-invalid {
             background: #f44336;
             color: white;
-            box-shadow: 0 4px 15px rgba(244,67,54,0.3);
         }
         
         .result-waiting {
@@ -115,41 +275,15 @@
             color: white;
         }
         
-        .result-text {
-            font-size: 16px;
-            word-break: break-all;
-        }
-        
-        .data-text {
-            font-size: 12px;
-            margin-top: 8px;
-            opacity: 0.9;
-            word-break: break-all;
-        }
-        
         .history-box {
-            margin-top: 20px;
-            background: white;
-            border-radius: 10px;
-            padding: 15px;
-            max-height: 300px;
+            max-height: 250px;
             overflow-y: auto;
-        }
-        
-        .history-title {
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: #333;
         }
         
         .history-item {
             padding: 10px;
             border-bottom: 1px solid #eee;
             font-size: 12px;
-        }
-        
-        .history-item:last-child {
-            border-bottom: none;
         }
         
         .history-valid {
@@ -162,30 +296,40 @@
             background: #f9f9f9;
         }
         
-        .history-time {
-            color: #666;
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
             font-size: 10px;
-            margin-bottom: 4px;
+            font-weight: bold;
         }
         
-        .history-data {
-            word-break: break-all;
-            font-family: monospace;
-            font-size: 10px;
+        .badge-valid {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .badge-invalid {
+            background: #f44336;
+            color: white;
         }
         
         .instruction {
-            margin-top: 20px;
-            background: rgba(255,255,255,0.9);
-            border-radius: 10px;
-            padding: 12px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 15px;
             font-size: 12px;
             color: #333;
         }
         
-        .instruction-title {
-            font-weight: bold;
-            margin-bottom: 5px;
+        .flex-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .flex-row input {
+            flex: 1;
         }
         
         @keyframes pulse {
@@ -193,58 +337,249 @@
             50% { opacity: 0.7; }
         }
         
-        .scanning-animation {
-            animation: pulse 1.5s infinite;
+        .small-text {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .key-history {
+            margin-top: 10px;
+            font-size: 11px;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        
+        .key-history-item {
+            display: inline-block;
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 12px;
+            margin: 2px;
+            cursor: pointer;
+            font-family: monospace;
+        }
+        
+        .key-history-item:hover {
+            background: #ddd;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🔐 Защищённый QR-сканер</h1>
-        <div class="subtitle">С проверкой цифровой подписи</div>
+        <h1>🔐 Защищённые QR-коды</h1>
+        <div class="subtitle">Генерация + Проверка цифровой подписи</div>
         
-        <div class="scanner-box">
-            <div id="reader"></div>
-            
-            <div class="button-group">
-                <button class="btn-start" id="startBtn">▶ Запустить сканер</button>
-                <button class="btn-stop" id="stopBtn">⏹ Остановить</button>
-                <button class="btn-test" id="testBtn">🧪 Тест (демо)</button>
-            </div>
-            
-            <div id="result" class="result-box result-waiting">
-                <div class="result-text">📷 Нажмите "Запустить сканер"</div>
+        <!-- Вкладки -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="generator">🎨 Генератор</button>
+            <button class="tab-btn" data-tab="scanner">📷 Сканер</button>
+            <button class="tab-btn" data-tab="settings">⚙️ Настройки</button>
+        </div>
+        
+        <!-- Вкладка Генератора -->
+        <div id="generator" class="tab-content active">
+            <div class="card">
+                <div class="card-title">🖌 Создание защищённого QR-кода</div>
+                
+                <div class="form-group">
+                    <label>📝 Данные для защиты:</label>
+                    <textarea id="inputData" placeholder="Например: Диплом №12345, Иванов Иван, 2026 год">Диплом №12345|Иванов Иван|10 класс</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>🔑 Секретный ключ для подписи:</label>
+                    <div class="key-input-group">
+                        <input type="text" id="generatorKey" placeholder="Введите секретный ключ">
+                        <button id="syncKeyToGeneratorBtn" class="btn-secondary" style="padding: 12px 15px;">📋 Из настроек</button>
+                    </div>
+                    <div class="small-text">Ключ используется для создания подписи. Без правильного ключа подпись не совпадёт!</div>
+                </div>
+                
+                <button class="btn-primary" id="generateBtn">🎯 Сгенерировать QR-код</button>
+                
+                <div id="qrPreview" class="qr-preview" style="display: none;">
+                    <img id="qrImage" src="" alt="QR-код">
+                    <div id="signatureInfo" class="signature-info"></div>
+                    <button id="downloadBtn" class="btn-success" style="margin-top: 10px; width: auto; padding: 8px 20px;">💾 Скачать PNG</button>
+                </div>
             </div>
         </div>
         
-        <div class="history-box">
-            <div class="history-title">📜 История проверок</div>
-            <div id="history">
-                <p style="color: #999; text-align: center;">Пока ничего не отсканировано</p>
+        <!-- Вкладка Сканера -->
+        <div id="scanner" class="tab-content">
+            <div class="card">
+                <div class="card-title">📷 Проверка QR-кода</div>
+                
+                <div id="reader"></div>
+                
+                <div class="button-group">
+                    <button id="startScannerBtn" class="btn-success">▶ Запустить камеру</button>
+                    <button id="stopScannerBtn" class="btn-danger">⏹ Остановить</button>
+                    <button id="demoTestBtn" class="btn-secondary">🧪 Демо-тест</button>
+                </div>
+                
+                <div id="scanResult" class="result-box result-waiting">
+                    <div>📷 Нажмите "Запустить камеру"</div>
+                </div>
             </div>
-            <button id="clearHistoryBtn" style="margin-top: 10px; background: #ddd; color: #333; padding: 8px;">🗑 Очистить историю</button>
+            
+            <div class="card">
+                <div class="card-title">📜 История проверок</div>
+                <div id="history" class="history-box">
+                    <p style="color: #999; text-align: center;">Пока ничего не отсканировано</p>
+                </div>
+                <button id="clearHistoryBtn" style="margin-top: 10px; background: #ddd; color: #333; width: 100%;">🗑 Очистить историю</button>
+            </div>
         </div>
         
-        <div class="instruction">
-            <div class="instruction-title">📖 Как это работает:</div>
-            <div>1. Нажмите "Запустить сканер" и разрешите доступ к камере</div>
-            <div>2. Наведите телефон на QR-код</div>
-            <div>3. Приложение проверит цифровую подпись</div>
-            <div>4. Зелёный = подлинно, Красный = подделка</div>
-            <div style="margin-top: 8px; font-size: 10px; color: #666;">
-                🔑 Секретный ключ: "СуперСекретнаяСоль123" (только для демонстрации)
+        <!-- Вкладка Настроек -->
+        <div id="settings" class="tab-content">
+            <div class="card">
+                <div class="card-title">⚙️ Управление секретными ключами</div>
+                
+                <div class="key-status" id="keyStatus">
+                    <span>🔑 Текущий активный ключ:</span>
+                    <strong id="currentKeyDisplay">—</strong>
+                </div>
+                
+                <div class="form-group">
+                    <label>🔐 Новый секретный ключ:</label>
+                    <div class="key-input-group">
+                        <input type="text" id="newKeyInput" placeholder="Введите новый секретный ключ">
+                        <button id="setKeyBtn" class="btn-primary" style="width: auto;">✅ Установить</button>
+                    </div>
+                    <div class="small-text">Ключ может быть любой строкой. Рекомендуется использовать сложные пароли.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>🎲 Случайный ключ:</label>
+                    <div class="key-input-group">
+                        <input type="text" id="randomKeyDisplay" readonly placeholder="Нажмите кнопку">
+                        <button id="generateRandomKeyBtn" class="btn-secondary" style="width: auto;">🎲 Сгенерировать</button>
+                    </div>
+                </div>
+                
+                <div class="warning-note">
+                    ⚠️ <strong>Важно:</strong> QR-коды, созданные со старым ключом, НЕ будут считаться подлинными при проверке с новым ключом! 
+                    Это демонстрирует, почему защита работает — подпись зависит от ключа.
+                </div>
+                
+                <div id="keyHistoryBlock" class="key-history" style="display: none;">
+                    <div style="font-weight: bold; margin-bottom: 5px;">📜 История использованных ключей:</div>
+                    <div id="keyHistoryList"></div>
+                    <div class="small-text">💡 Нажмите на ключ из истории, чтобы восстановить его</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">📖 Объяснение технологии</div>
+                <div class="instruction">
+                    <p><strong>🔐 Как работает защита:</strong></p>
+                    <p>1. Данные (например, "Диплом №123") смешиваются с секретным ключом</p>
+                    <p>2. Вычисляется хеш (SHA-256) — это односторонняя функция</p>
+                    <p>3. Первые 8 символов хеша становятся <strong>цифровой подписью</strong></p>
+                    <p>4. В QR-код помещается: <code>данные|подпись</code></p>
+                    <p>5. При проверке подпись вычисляется заново и сравнивается</p>
+                    <p><strong>🔥 Ключевой момент:</strong> Без знания секретного ключа невозможно создать правильную подпись!</p>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Подключаем библиотеку для сканирования QR -->
+    <!-- Библиотеки -->
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     
     <script>
-        // ============= НАСТРОЙКИ =============
-        const SECRET_KEY = "СуперСекретнаяСоль123";
-        let html5QrCode = null;
-        let isScanning = false;
+        // ============= ХРАНЕНИЕ КЛЮЧЕЙ =============
+        let currentSecretKey = "СуперСекретнаяСоль123";
+        let keyHistory = [];
+        
+        // Загрузка ключей из localStorage
+        function loadKeySettings() {
+            const savedKey = localStorage.getItem('qr_secret_key');
+            if (savedKey) {
+                currentSecretKey = savedKey;
+            }
+            
+            const savedHistory = localStorage.getItem('qr_key_history');
+            if (savedHistory) {
+                try {
+                    keyHistory = JSON.parse(savedHistory);
+                } catch(e) {}
+            }
+            
+            updateAllKeyDisplays();
+        }
+        
+        // Сохранение текущего ключа
+        function saveCurrentKey() {
+            localStorage.setItem('qr_secret_key', currentSecretKey);
+            addKeyToHistory(currentSecretKey);
+            updateAllKeyDisplays();
+        }
+        
+        // Добавление ключа в историю
+        function addKeyToHistory(key) {
+            if (!keyHistory.includes(key)) {
+                keyHistory.unshift(key);
+                if (keyHistory.length > 10) keyHistory.pop();
+                localStorage.setItem('qr_key_history', JSON.stringify(keyHistory));
+            }
+        }
+        
+        // Установка нового ключа
+        function setSecretKey(newKey) {
+            if (!newKey || newKey.trim() === '') {
+                alert('Ключ не может быть пустым!');
+                return false;
+            }
+            currentSecretKey = newKey;
+            saveCurrentKey();
+            updateAllKeyDisplays();
+            return true;
+        }
+        
+        // Обновление всех полей с ключом
+        function updateAllKeyDisplays() {
+            // Отображение в настройках
+            document.getElementById('currentKeyDisplay').innerText = currentSecretKey;
+            
+            // Поле в генераторе
+            const genKeyInput = document.getElementById('generatorKey');
+            if (genKeyInput) genKeyInput.value = currentSecretKey;
+            
+            // Обновление истории ключей
+            const historyBlock = document.getElementById('keyHistoryBlock');
+            const historyList = document.getElementById('keyHistoryList');
+            
+            if (keyHistory.length > 0) {
+                historyBlock.style.display = 'block';
+                historyList.innerHTML = keyHistory.map(key => 
+                    `<span class="key-history-item" onclick="restoreKey('${escapeHtml(key)}')">🔑 ${escapeHtml(key.substring(0, 20))}${key.length > 20 ? '...' : ''}</span>`
+                ).join('');
+            } else {
+                historyBlock.style.display = 'none';
+            }
+        }
+        
+        // Восстановление ключа из истории
+        function restoreKey(key) {
+            if (confirm(`Восстановить ключ: "${key}"?\nВнимание: старые QR-коды будут проверяться с этим ключом.`)) {
+                setSecretKey(key);
+            }
+        }
+        
+        // Генерация случайного ключа
+        function generateRandomKey() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=';
+            let result = '';
+            for (let i = 0; i < 24; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('randomKeyDisplay').value = result;
+        }
         
         // ============= ФУНКЦИЯ ХЕШИРОВАНИЯ =============
         async function sha256(message) {
@@ -256,50 +591,170 @@
             return hashHex;
         }
         
-        // ============= ПРОВЕРКА ПОДЛИННОСТИ =============
-        async function verifyQR(qrContent) {
-            // Проверяем формат
-            if (!qrContent || typeof qrContent !== 'string') {
-                return { 
-                    valid: false, 
-                    message: "❌ Ошибка: пустой код", 
-                    data: "" 
-                };
+        // ============= СОЗДАНИЕ ПОДПИСИ =============
+        async function createSignature(data, secretKey) {
+            const hash = await sha256(data + secretKey);
+            return hash.substring(0, 8);
+        }
+        
+        // ============= ГЕНЕРАЦИЯ QR-КОДА =============
+        async function generateQR() {
+            const inputData = document.getElementById('inputData').value;
+            let secretKey = document.getElementById('generatorKey').value;
+            
+            if (!secretKey) {
+                secretKey = currentSecretKey;
             }
             
-            // Ищем разделитель |
+            if (!inputData.trim()) {
+                alert('Введите данные для QR-кода');
+                return;
+            }
+            
+            // Создаём подпись
+            const signature = await createSignature(inputData, secretKey);
+            const qrContent = `${inputData}|${signature}`;
+            
+            // Генерируем QR-код
+            const qrDiv = document.createElement('div');
+            qrDiv.id = 'temp_qr';
+            qrDiv.style.display = 'none';
+            document.body.appendChild(qrDiv);
+            
+            qrDiv.innerHTML = '';
+            
+            new QRCode(qrDiv, {
+                text: qrContent,
+                width: 250,
+                height: 250,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+            
+            setTimeout(() => {
+                const qrCanvas = qrDiv.querySelector('canvas');
+                if (qrCanvas) {
+                    const qrImage = document.getElementById('qrImage');
+                    qrImage.src = qrCanvas.toDataURL('image/png');
+                    document.getElementById('qrPreview').style.display = 'block';
+                    
+                    document.getElementById('signatureInfo').innerHTML = `
+                        🔐 Содержимое QR-кода:<br>
+                        <code style="font-size: 11px;">${escapeHtml(qrContent)}</code><br><br>
+                        📍 Подпись: <strong style="color: #4CAF50;">${signature}</strong><br>
+                        📝 Данные: <strong>${escapeHtml(inputData)}</strong><br>
+                        🔑 Использованный ключ: <strong>${escapeHtml(secretKey)}</strong>
+                    `;
+                }
+                document.body.removeChild(qrDiv);
+            }, 100);
+        }
+        
+        // ============= ПРОВЕРКА ПОДЛИННОСТИ =============
+        async function verifyQR(qrContent, secretKey) {
+            if (!qrContent || typeof qrContent !== 'string') {
+                return { valid: false, message: "❌ Ошибка: пустой код", data: "" };
+            }
+            
             if (!qrContent.includes('|')) {
-                return { 
-                    valid: false, 
-                    message: "❌ Неверный формат кода (нет разделителя |)", 
-                    data: qrContent.substring(0, 50) 
-                };
+                return { valid: false, message: "❌ Неверный формат кода (нет разделителя |)", data: qrContent.substring(0, 50) };
             }
             
             const lastPipe = qrContent.lastIndexOf('|');
             const originalData = qrContent.substring(0, lastPipe);
             const receivedSignature = qrContent.substring(lastPipe + 1);
             
-            // Вычисляем правильную подпись
-            const hash = await sha256(originalData + SECRET_KEY);
-            const correctSignature = hash.substring(0, 8);
+            const correctSignature = await createSignature(originalData, secretKey);
             
             if (receivedSignature === correctSignature) {
-                return { 
-                    valid: true, 
-                    message: `✅ ПОДЛИННО!`, 
-                    data: originalData
-                };
+                return { valid: true, message: "✅ ПОДЛИННО!", data: originalData };
             } else {
-                return { 
-                    valid: false, 
-                    message: `❌ ПОДДЕЛКА!`, 
-                    data: originalData
-                };
+                return { valid: false, message: "❌ ПОДДЕЛКА!", data: originalData };
             }
         }
         
-        // ============= ИСТОРИЯ СКАНИРОВАНИЙ =============
+        // ============= СКАНЕР =============
+        let html5QrCode = null;
+        let isScanning = false;
+        
+        async function startScanner() {
+            if (isScanning) {
+                showScanResult(false, "Сканер уже работает", "");
+                return;
+            }
+            
+            if (html5QrCode) {
+                try { await html5QrCode.stop(); } catch(e) {}
+            }
+            
+            html5QrCode = new Html5Qrcode("reader");
+            
+            const config = {
+                fps: 10,
+                qrbox: { width: 250, height: 250 },
+                aspectRatio: 1.0,
+                showTorchButtonIfSupported: true,
+                rememberLastCameraUsed: true
+            };
+            
+            try {
+                await html5QrCode.start(
+                    { facingMode: "environment" },
+                    config,
+                    async (decodedText) => {
+                        console.log("Отсканировано:", decodedText);
+                        
+                        if (html5QrCode && isScanning) {
+                            await html5QrCode.stop();
+                            isScanning = false;
+                        }
+                        
+                        const result = await verifyQR(decodedText, currentSecretKey);
+                        
+                        let finalMessage = result.message;
+                        if (!result.valid && result.data) {
+                            finalMessage += `\n🔑 Используйте правильный ключ в настройках!`;
+                        }
+                        
+                        showScanResult(result.valid, finalMessage, result.data);
+                        addToHistory(decodedText, result.valid, finalMessage, result.data);
+                        
+                        if (window.navigator && window.navigator.vibrate) {
+                            window.navigator.vibrate(result.valid ? 200 : 400);
+                        }
+                    },
+                    (errorMessage) => {}
+                );
+                isScanning = true;
+                showScanResult(true, "🔍 Сканер запущен, наведите на QR-код", "");
+            } catch (err) {
+                console.error("Ошибка запуска:", err);
+                showScanResult(false, "❌ Не удалось запустить камеру. Проверьте разрешения.", err.toString());
+                isScanning = false;
+            }
+        }
+        
+        async function stopScanner() {
+            if (html5QrCode && isScanning) {
+                try {
+                    await html5QrCode.stop();
+                    isScanning = false;
+                    showScanResult(false, "⏹ Сканер остановлен", "");
+                } catch(e) {}
+            }
+        }
+        
+        function showScanResult(isValid, message, data) {
+            const resultDiv = document.getElementById('scanResult');
+            resultDiv.className = `result-box ${isValid === null ? 'result-waiting' : (isValid ? 'result-valid' : 'result-invalid')}`;
+            resultDiv.innerHTML = `
+                <div style="font-size: 16px;">${message}</div>
+                ${data ? `<div style="font-size: 11px; margin-top: 8px; opacity: 0.9;">📄 ${escapeHtml(data)}</div>` : ''}
+            `;
+        }
+        
+        // ============= ИСТОРИЯ =============
         let scanHistory = [];
         
         function loadHistory() {
@@ -320,15 +775,13 @@
             const timestamp = new Date().toLocaleString('ru-RU');
             scanHistory.unshift({ 
                 timestamp, 
-                qrContent: qrContent.substring(0, 100),
+                qrContent: qrContent.substring(0, 80),
                 isValid, 
                 message,
                 data: data.substring(0, 50)
             });
             
-            // Оставляем только последние 50 записей
             if (scanHistory.length > 50) scanHistory.pop();
-            
             saveHistory();
             updateHistoryDisplay();
         }
@@ -343,10 +796,12 @@
             
             historyDiv.innerHTML = scanHistory.map(item => `
                 <div class="history-item ${item.isValid ? 'history-valid' : 'history-invalid'}">
-                    <div class="history-time">📅 ${item.timestamp}</div>
-                    <div class="history-data">📦 Данные: ${escapeHtml(item.data)}</div>
-                    <div class="history-data" style="color: ${item.isValid ? '#4CAF50' : '#f44336'}; margin-top: 4px;">
-                        ${item.isValid ? '✅ ПОДЛИННО' : '❌ ПОДДЕЛКА'}
+                    <div style="font-size: 10px; color: #666;">📅 ${item.timestamp}</div>
+                    <div style="font-size: 11px; word-break: break-all;">📦 ${escapeHtml(item.data)}</div>
+                    <div style="margin-top: 4px;">
+                        <span class="badge ${item.isValid ? 'badge-valid' : 'badge-invalid'}">
+                            ${item.isValid ? '✅ ПОДЛИННО' : '❌ ПОДДЕЛКА'}
+                        </span>
                     </div>
                 </div>
             `).join('');
@@ -358,169 +813,100 @@
             updateHistoryDisplay();
         }
         
+        // ============= ДЕМО-ТЕСТ =============
+        async function demoTest() {
+            await stopScanner();
+            
+            const testData = "Тестовый документ №001";
+            const signature = await createSignature(testData, currentSecretKey);
+            const validCode = `${testData}|${signature}`;
+            const fakeCode = `${testData}|fake1234`;
+            
+            const choice = confirm("🧪 Демо-тест:\n• OK - проверить ПОДЛИННЫЙ код\n• Отмена - проверить ПОДДЕЛКУ");
+            
+            if (choice) {
+                const result = await verifyQR(validCode, currentSecretKey);
+                showScanResult(result.valid, result.message + " (демо)", result.data);
+                addToHistory(validCode, result.valid, result.message, result.data);
+            } else {
+                const result = await verifyQR(fakeCode, currentSecretKey);
+                showScanResult(result.valid, result.message + " (демо)", result.data);
+                addToHistory(fakeCode, result.valid, result.message, result.data);
+            }
+        }
+        
+        // ============= ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ =============
+        function downloadQR() {
+            const qrImage = document.getElementById('qrImage');
+            if (qrImage && qrImage.src) {
+                const link = document.createElement('a');
+                link.download = 'protected_qr.png';
+                link.href = qrImage.src;
+                link.click();
+            } else {
+                alert('Сначала сгенерируйте QR-код');
+            }
+        }
+        
+        function syncKeyToGenerator() {
+            document.getElementById('generatorKey').value = currentSecretKey;
+            alert(`Ключ синхронизирован: ${currentSecretKey}`);
+        }
+        
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+        }
+        
         function escapeHtml(text) {
+            if (!text) return '';
             const div = document.createElement('div');
             div.textContent = text;
             return div.innerHTML;
         }
         
-        // ============= ОТОБРАЖЕНИЕ РЕЗУЛЬТАТА =============
-        function showResult(isValid, message, data) {
-            const resultDiv = document.getElementById('result');
-            resultDiv.className = `result-box ${isValid ? 'result-valid' : 'result-invalid'}`;
-            resultDiv.innerHTML = `
-                <div class="result-text">${message}</div>
-                <div class="data-text">📄 ${escapeHtml(data || '—')}</div>
-            `;
-            
-            // Вибрация на телефоне (если поддерживается)
-            if (window.navigator && window.navigator.vibrate) {
-                window.navigator.vibrate(isValid ? 200 : 500);
-            }
-            
-            // Звук (простой beep через AudioContext)
-            try {
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const oscillator = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-                oscillator.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-                oscillator.frequency.value = isValid ? 1000 : 500;
-                gainNode.gain.value = 0.1;
-                oscillator.start();
-                gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.3);
-                oscillator.stop(audioCtx.currentTime + 0.3);
-            } catch(e) {}
-        }
-        
-        // ============= СКАНЕР =============
-        async function startScanner() {
-            if (isScanning) {
-                showResult(false, "Сканер уже работает", "");
-                return;
-            }
-            
-            // Останавливаем предыдущий, если есть
-            if (html5QrCode) {
-                try {
-                    await html5QrCode.stop();
-                } catch(e) {}
-            }
-            
-            html5QrCode = new Html5Qrcode("reader");
-            
-            const config = {
-                fps: 10,
-                qrbox: { width: 250, height: 250 },
-                aspectRatio: 1.0,
-                showTorchButtonIfSupported: true,
-                rememberLastCameraUsed: true
-            };
-            
-            try {
-                await html5QrCode.start(
-                    { facingMode: "environment" },
-                    config,
-                    async (decodedText) => {
-                        // Успешное сканирование
-                        console.log("Отсканировано:", decodedText);
-                        
-                        // Останавливаем сканер после сканирования
-                        if (html5QrCode && isScanning) {
-                            await html5QrCode.stop();
-                            isScanning = false;
-                        }
-                        
-                        // Проверяем подлинность
-                        const result = await verifyQR(decodedText);
-                        
-                        // Показываем результат
-                        showResult(result.valid, result.message, result.data);
-                        
-                        // Добавляем в историю
-                        addToHistory(decodedText, result.valid, result.message, result.data);
-                        
-                        // Вибрация
-                        if (window.navigator && window.navigator.vibrate) {
-                            window.navigator.vibrate(result.valid ? 200 : 400);
-                        }
-                    },
-                    (errorMessage) => {
-                        // Ошибки сканирования игнорируем (они очень частые)
-                        // console.log(errorMessage);
-                    }
-                );
-                isScanning = true;
-                showResult(true, "🔍 Сканер запущен, наведите на QR-код", "");
-                document.getElementById('result').className = 'result-box result-waiting';
-            } catch (err) {
-                console.error("Ошибка запуска:", err);
-                showResult(false, "❌ Не удалось запустить камеру. Проверьте разрешения.", err.toString());
-                isScanning = false;
-            }
-        }
-        
-        async function stopScanner() {
-            if (html5QrCode && isScanning) {
-                try {
-                    await html5QrCode.stop();
-                    isScanning = false;
-                    showResult(false, "⏹ Сканер остановлен", "");
-                    document.getElementById('result').className = 'result-box result-waiting';
-                    document.getElementById('result').innerHTML = '<div class="result-text">⏹ Сканер остановлен</div>';
-                } catch(e) {
-                    console.error("Ошибка остановки:", e);
-                }
-            }
-        }
-        
-        // ============= ТЕСТОВАЯ ФУНКЦИЯ (демо без камеры) =============
-        async function testScan() {
-            await stopScanner();
-            
-            // Создаем тестовые данные
-            const testData = "Тестовый документ №001";
-            const hash = await sha256(testData + SECRET_KEY);
-            const signature = hash.substring(0, 8);
-            const validCode = `${testData}|${signature}`;
-            const fakeCode = `${testData}|fake1234`;
-            
-            // Имитация диалога выбора
-            const choice = confirm("Выберите:\nOK - отсканировать ПОДЛИННЫЙ код\nОтмена - отсканировать ПОДДЕЛКУ");
-            
-            if (choice) {
-                const result = await verifyQR(validCode);
-                showResult(result.valid, result.message + " (тест)", result.data);
-                addToHistory(validCode, result.valid, result.message, result.data);
-            } else {
-                const result = await verifyQR(fakeCode);
-                showResult(result.valid, result.message + " (тест)", result.data);
-                addToHistory(fakeCode, result.valid, result.message, result.data);
-            }
-        }
-        
         // ============= ИНИЦИАЛИЗАЦИЯ =============
-        document.getElementById('startBtn').addEventListener('click', startScanner);
-        document.getElementById('stopBtn').addEventListener('click', stopScanner);
-        document.getElementById('testBtn').addEventListener('click', testScan);
+        document.getElementById('generateBtn').addEventListener('click', generateQR);
+        document.getElementById('downloadBtn').addEventListener('click', downloadQR);
+        document.getElementById('startScannerBtn').addEventListener('click', startScanner);
+        document.getElementById('stopScannerBtn').addEventListener('click', stopScanner);
+        document.getElementById('demoTestBtn').addEventListener('click', demoTest);
         document.getElementById('clearHistoryBtn').addEventListener('click', clearHistory);
+        document.getElementById('setKeyBtn').addEventListener('click', () => {
+            const newKey = document.getElementById('newKeyInput').value;
+            if (setSecretKey(newKey)) {
+                document.getElementById('newKeyInput').value = '';
+                alert(`Ключ успешно изменён на: ${newKey}`);
+            }
+        });
+        document.getElementById('generateRandomKeyBtn').addEventListener('click', generateRandomKey);
+        document.getElementById('syncKeyToGeneratorBtn').addEventListener('click', syncKeyToGenerator);
         
-        // Загружаем историю
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+        
+        loadKeySettings();
         loadHistory();
         
-        // Автоматический запуск на мобильных устройствах
-        if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-            setTimeout(() => {
-                startScanner();
-            }, 500);
-        }
+        setTimeout(() => {
+            generateQR();
+        }, 500);
         
-        // Обработка закрытия страницы
         window.addEventListener('beforeunload', () => {
             if (html5QrCode && isScanning) {
                 html5QrCode.stop().catch(e => {});
             }
         });
+        
+        window.restoreKey = restoreKey;
     </script>
 </body>
 </html>
